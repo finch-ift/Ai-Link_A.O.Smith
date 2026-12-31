@@ -65,8 +65,8 @@ class ControlTests(unittest.IsolatedAsyncioTestCase):
     async def test_entities_show_separate_target_and_outlet(self):
         c = SimpleNamespace(data={'test': status()}, config_entry=None, async_command=AsyncMock())
         climate = AOSmithClimate(c, 'test')
-        self.assertEqual(climate.target_temperature, 38)
-        self.assertEqual(climate.current_temperature, 26)
+        self.assertEqual(climate.native_target_temperature, 38)
+        self.assertEqual(climate.native_current_temperature, 26)
         self.assertEqual(climate.hvac_mode, 'heat')
         self.assertEqual(climate.hvac_action, 'idle')
         await climate.async_set_temperature(temperature=38.5)

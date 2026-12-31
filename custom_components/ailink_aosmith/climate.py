@@ -20,7 +20,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 class AOSmithClimate(AOSmithEntity, ClimateEntity):
     """Expose target/outlet temperature and actual burner activity separately."""
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
     _attr_supported_features = (ClimateEntityFeature.TARGET_TEMPERATURE
                                | ClimateEntityFeature.TURN_ON | ClimateEntityFeature.TURN_OFF)
@@ -32,11 +32,11 @@ class AOSmithClimate(AOSmithEntity, ClimateEntity):
         self._attr_unique_id = f"{device_id}_climate"
 
     @property
-    def current_temperature(self):
+    def native_current_temperature(self):
         return numeric(self._get_output_data(), "outWaterTemp")
 
     @property
-    def target_temperature(self):
+    def native_target_temperature(self):
         return numeric(self._get_output_data(), "waterTemp", "setTemp")
 
     @property
@@ -107,11 +107,11 @@ class AOSmithBoilerClimate(AOSmithClimate):
         return True
 
     @property
-    def current_temperature(self):
+    def native_current_temperature(self):
         return numeric(self._get_output_data(), "warmOutTEMP")
 
     @property
-    def target_temperature(self):
+    def native_target_temperature(self):
         return numeric(self._get_output_data(), "warmTemp")
 
     @property

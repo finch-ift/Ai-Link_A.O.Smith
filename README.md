@@ -38,6 +38,8 @@
 
 ## 安装与配置
 
+需要 **Home Assistant 2026.11 或更高版本**：温度实体已迁移到 `native_*` 接口，更早的版本无法读取温度。
+
 点击顶部的 HACS 按钮，可在自己的 Home Assistant 实例中打开本仓库并按提示添加、安装。也可在 HACS 中手动将 `https://github.com/mopocv/Ai-Link_A.O.Smith` 添加为 **Integration** 类别的自定义仓库，或将 `custom_components/ailink_aosmith` 复制到 Home Assistant 的 `custom_components` 目录。重启 Home Assistant 后，在“设置 → 设备与服务 → 添加集成”中搜索 **Ai-Link A.O. Smith**。
 
 配置需要从自己的 AI-LiNK 账号获取 `access_token`、`user_id`、`family_id`；Cookie 和手机号可选。默认每 60 秒轮询一次，间隔可在集成选项中调整。请勿在问题反馈中公开令牌、Cookie 或设备标识。

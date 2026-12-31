@@ -248,8 +248,8 @@ class EWHTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(heater.is_on)
         self.assertEqual(heater.current_operation, "electric")
         self.assertEqual(heater.state, "electric")
-        self.assertEqual(heater.current_temperature, 45)
-        self.assertEqual(heater.target_temperature, 55)
+        self.assertEqual(heater.native_current_temperature, 45)
+        self.assertEqual(heater.native_target_temperature, 55)
         self.assertEqual((heater.min_temp, heater.max_temp), (35, 85))
         self.assertEqual(
             heater.supported_features,
@@ -492,7 +492,7 @@ class EWHTests(unittest.IsolatedAsyncioTestCase):
             "test-ewh", "SetElectricWaterHeater", {"Temperature": "70"},
             device_type="EWH-HGCWi", product_type="17",
         )
-        self.assertEqual(heaters[0].target_temperature, 70)
+        self.assertEqual(heaters[0].native_target_temperature, 70)
 
     async def test_entity_metadata_and_readings_use_the_same_report(self):
         data = status(realTemp="14")
@@ -502,7 +502,7 @@ class EWHTests(unittest.IsolatedAsyncioTestCase):
         nested["profile"]["deviceFirmware"] = [None, {"version": "a"}, {"type": "3", "version": "b"}]
         _, heaters = await self.entities(water_heater, data)
         heater = heaters[0]
-        self.assertEqual(heater.current_temperature, 14)
+        self.assertEqual(heater.native_current_temperature, 14)
         self.assertEqual(heater.device_info["model"], "EWH-HGCWi")
         self.assertEqual(heater.device_info["sw_version"], "b")
         nested["profile"] = None

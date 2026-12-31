@@ -34,7 +34,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 
 class AOSmithWaterHeater(AOSmithEntity, WaterHeaterEntity):
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_supported_features = (WaterHeaterEntityFeature.TARGET_TEMPERATURE
                                | WaterHeaterEntityFeature.ON_OFF | WaterHeaterEntityFeature.OPERATION_MODE)
     _attr_operation_list = [STATE_OFF, STATE_GAS]
@@ -55,11 +55,11 @@ class AOSmithWaterHeater(AOSmithEntity, WaterHeaterEntity):
         return flag(self._get_output_data(), "powerStatus", "powerOn")
 
     @property
-    def current_temperature(self):
+    def native_current_temperature(self):
         return numeric(self._get_output_data(), "outWaterTemp")
 
     @property
-    def target_temperature(self):
+    def native_target_temperature(self):
         return numeric(self._get_output_data(), "waterTemp", "setTemp")
 
     @property
@@ -115,11 +115,11 @@ class AOSmithBoilerWaterHeater(AOSmithWaterHeater):
         return True
 
     @property
-    def current_temperature(self):
+    def native_current_temperature(self):
         return numeric(self._get_output_data(), "waterOutTEMP")
 
     @property
-    def target_temperature(self):
+    def native_target_temperature(self):
         value = numeric(self._get_output_data(), "waterTEMP")
         return None if value == 15 else value
 
@@ -168,7 +168,7 @@ class AOSmithBoilerWaterHeater(AOSmithWaterHeater):
 
 class AOSmithElectricWaterHeater(AOSmithEntity, WaterHeaterEntity):
     """Category 17 electric water heater: power, target temperature, and reported extras."""
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_supported_features = (
         WaterHeaterEntityFeature.ON_OFF | WaterHeaterEntityFeature.TARGET_TEMPERATURE
     )
@@ -189,11 +189,11 @@ class AOSmithElectricWaterHeater(AOSmithEntity, WaterHeaterEntity):
         return None if value is None else STATE_ELECTRIC if value else STATE_OFF
 
     @property
-    def current_temperature(self):
+    def native_current_temperature(self):
         return numeric(self._get_output_data(), "realTemp")
 
     @property
-    def target_temperature(self):
+    def native_target_temperature(self):
         return numeric(self._get_output_data(), "heatingTemp")
 
     @property

@@ -100,8 +100,8 @@ class E10Tests(unittest.IsolatedAsyncioTestCase):
         c, entities = await self.entities(climate)
         self.assertEqual(len(entities), 1)
         heating = entities[0]
-        self.assertEqual(heating.target_temperature, 35)
-        self.assertEqual(heating.current_temperature, 41)
+        self.assertEqual(heating.native_target_temperature, 35)
+        self.assertEqual(heating.native_current_temperature, 41)
         self.assertEqual((heating.min_temp, heating.max_temp), (30, 85))
         self.assertEqual(heating.hvac_mode, 'off')
         c.data['test-e10'] = status(warmStatus='1')
@@ -115,8 +115,8 @@ class E10Tests(unittest.IsolatedAsyncioTestCase):
         _, entities = await self.entities(water_heater)
         self.assertEqual(len(entities), 1)
         water = entities[0]
-        self.assertEqual(water.target_temperature, 43)
-        self.assertEqual(water.current_temperature, 38)
+        self.assertEqual(water.native_target_temperature, 43)
+        self.assertEqual(water.native_current_temperature, 38)
         self.assertEqual((water.min_temp, water.max_temp), (35, 60))
         self.assertEqual(water.supported_features, water_heater.WaterHeaterEntityFeature.TARGET_TEMPERATURE)
 
@@ -172,7 +172,7 @@ class E10Tests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(entities[0].available)
         c, entities = await self.entities(water_heater, status(waterTEMP=15))
         self.assertFalse(entities[0].is_on)
-        self.assertIsNone(entities[0].target_temperature)
+        self.assertIsNone(entities[0].native_target_temperature)
 
     async def test_gas_sensor_mapping_is_unchanged_in_mixed_household(self):
         cfg = json.loads(Path('custom_components/ailink_aosmith/translations/en.json').read_text(encoding='utf-8'))
